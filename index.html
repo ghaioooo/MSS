@@ -408,7 +408,7 @@
   .mss-nav svg { width:18px; height:18px; flex-shrink:0; }
   .mss-sidebar-note { margin-top:auto; padding-top:24px; border-top:1px solid #ffffff0c; color:#aaa8a0; font-size:11px; line-height:2; }
   .mss-sidebar-note strong { display:block; color:#ddd9cd; font-size:12px; }
-  .mss-main { margin-inline-start:248px; padding:40px clamp(24px,4vw,64px) 64px; max-width:1600px; }
+  .mss-main { margin:0 auto; padding:40px clamp(24px,4vw,64px) 64px; max-width:1600px; }
   header { text-align:right; margin:0; }
   .mss-eyebrow { display:flex; gap:8px; align-items:center; color:#b9b6ac; font-size:11px; margin-bottom:12px; }
   .mss-eyebrow::before { content:""; width:6px; height:6px; background:var(--accent); border-radius:50%; }
@@ -538,15 +538,7 @@
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" aria-label="تشغيل أو إيقاف الثلج" title="الثلج">❄️</button>
 
-<aside class="mss-sidebar" aria-label="التنقل الرئيسي">
-  <div class="mss-brand"><span class="mss-wordmark" dir="ltr">MSS</span><span class="mss-brand-caption">متابعة التكتات<br>جدول مناوبات الفريق</span></div>
-  <div class="mss-nav-title">مساحة العمل</div>
-  <details class="mss-nav"><summary>القائمة الرئيسية</summary><nav aria-label="أقسام الجدول">
-    <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>نظرة عامة</a>
-    <a href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/></svg>جدول المناوبات</a>
-  </nav></details>
-  <div class="mss-sidebar-note"><strong>جدول متابعة تكتات MSS</strong>التناوب اليومي للموظفين<br>الشهر الحالي والأيام السابقة</div>
-</aside>
+
 <main class="mss-main" id="overview">
 <header>
   <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
