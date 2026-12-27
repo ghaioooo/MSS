@@ -519,8 +519,12 @@
   }
   @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
-  .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; }
+  .mss-brand { display:flex; align-items:center; justify-content:center; gap:10px; direction:ltr; width:fit-content; margin:0 auto 7px; }
+  .mss-brand-logo { display:block; width:clamp(34px,7vw,46px); height:clamp(34px,7vw,46px); object-fit:contain; filter:drop-shadow(0 0 9px #ffc90038); flex:0 0 auto; }
+  .mss-brand h1 { margin:0; line-height:1; font-size:clamp(1.8rem,5vw,2.45rem); letter-spacing:1.5px; }
+  .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; cursor:pointer; }
   .mss-app-link:hover { text-decoration:underline; text-underline-offset:4px; }
+  .emp-cell { cursor:pointer; }
 </style>
 
 </head>
@@ -546,7 +550,7 @@
 <main class="mss-main" id="overview">
 <header>
   <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
-  <h1>جدول متابعة تكتات MSS</h1>
+  <div class="mss-brand" aria-label="MSS"><img class="mss-brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cg%20fill%3D%22%23ffc900%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M320%2070a250%20250%200%201%200%200%20500%20250%20250%200%200%200%200-500Zm0%20105a145%20145%200%201%201%200%20290%20145%20145%200%200%201%200-290Z%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%2F%3E%3Crect%20x%3D%22385%22%20y%3D%22350%22%20width%3D%22105%22%20height%3D%22300%22%20rx%3D%2252.5%22%20transform%3D%22rotate(-43%20437.5%20500)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="شعار MSS"><h1>MSS</h1></div>
   <p>جدول الشهر الحالي | التناوب اليومي للموظفين</p>
   <div class="header-widgets">
     <div class="header-widget clock-widget" aria-label="الوقت المحلي">
@@ -571,7 +575,7 @@
 </div>
 </header>
 
-<details class="schedule-dropdown" id="schedule" open>
+<details class="schedule-dropdown" id="schedule">
   <summary><span>عرض جدول المناوبات والتفاصيل</span></summary>
   <div class="schedule-dropdown-content">
     <p class="mss-table-hint">اختر الموظف لتصفية المناوبات. اضغط على أي يوم لفتح نظام التكتات.</p>
@@ -1081,34 +1085,32 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
 
 
 <script>
-// Open the installed MSS app when the employee name is tapped.
+// فتح MSS من Chrome على Android عبر Intent قياسي مع رابط رجوع آمن.
 (function () {
-  const table = document.getElementById('tableBody');
   const fallback = window.location.href.split('#')[0];
 
   function openMSS(event) {
-    const name = event.target.closest('.emp-cell, #dutySummaryName, #nextDutySummaryName');
-    if (!name) return;
+    const target = event.target.closest('.emp-cell, #dutySummaryName, #nextDutySummaryName');
+    if (!target) return;
 
     event.preventDefault();
     event.stopPropagation();
 
     if (!/Android/i.test(navigator.userAgent)) {
-      alert('فتح تطبيق MSS متاح من هاتف Android المثبّت عليه التطبيق.');
+      alert('فتح تطبيق MSS يتطلب هاتف Android مثبتاً عليه التطبيق.');
       return;
     }
 
-    const intent = 'intent://launch/#Intent;scheme=mss;package=com.example.mss;component=com.example.mss/.MainActivity;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url='
-      + encodeURIComponent(fallback) + ';end';
+    const intent = 'intent://launch/#Intent;scheme=https;package=com.example.mss;'
+      + 'component=com.example.mss/.MainActivity;'
+      + 'action=android.intent.action.MAIN;'
+      + 'category=android.intent.category.LAUNCHER;'
+      + 'S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
 
     window.location.href = intent;
   }
 
-  if (table) table.addEventListener('click', openMSS, true);
-  const todayName = document.getElementById('dutySummaryName');
-  const nextName = document.getElementById('nextDutySummaryName');
-  if (todayName) todayName.addEventListener('click', openMSS, true);
-  if (nextName) nextName.addEventListener('click', openMSS, true);
+  document.addEventListener('click', openMSS, true);
 })();
 </script>
 
