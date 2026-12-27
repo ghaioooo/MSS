@@ -1098,7 +1098,7 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
       return;
     }
 
-    const intent = 'intent://launch/#Intent;scheme=https;package=com.example.mss;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url='
+    const intent = 'intent://launch/#Intent;scheme=mss;package=com.example.mss;component=com.example.mss/.MainActivity;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url='
       + encodeURIComponent(fallback) + ';end';
 
     window.location.href = intent;
