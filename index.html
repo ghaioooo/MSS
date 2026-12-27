@@ -175,26 +175,7 @@
   .day-num  { font-weight: 700; font-size: 1rem; }
   .date-str { color: #94a3b8; font-size: 0.78rem; direction: ltr; display: inline-block; }
   .emp-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-  .hint-pointer {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 6px);
-    transform: translateY(-50%);
-    font-size: 1.05rem;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 6;
-    filter: drop-shadow(0 2px 8px rgba(0,0,0,.35));
-  }
-  .hint-pointer.active {
-    animation: hint-click 1.8s ease-out forwards;
-  }
-  @keyframes hint-click {
-    0% { opacity: 0; transform: translateY(-50%) translateX(-8px) scale(.8); }
-    12% { opacity: 1; transform: translateY(-50%) translateX(-8px) scale(1); }
-    60% { opacity: 1; transform: translateY(-50%) translateX(8px) scale(1); }
-    100% { opacity: 0; transform: translateY(-50%) translateX(18px) scale(.9); }
-  }
+
   .particle { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--emp-color, #00d4ff); pointer-events: none; animation: float-particle 3s ease-in-out infinite; opacity: 0; }
   .particle:nth-child(1) { top:-12px;right:10%;animation-delay:0s;animation-duration:2.8s }
   .particle:nth-child(2) { top:-8px;left:20%;animation-delay:.6s;animation-duration:3.2s }
@@ -885,7 +866,7 @@ function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
     tdWrap.colSpan = 4;
     tdWrap.style.cssText = 'padding:0;background:transparent;border:none';
     tdWrap.innerHTML = `
-      <div class="today-row-wrap" style="--row-color:${emp.color};cursor:pointer" onclick="">
+      <div class="today-row-wrap" style="--row-color:${emp.color}">
         <table><tr>
           <td style="width:48px"><span class="day-num-ring" style="--ring-color:${emp.color}">${day}</span></td>
           <td style="width:90px"><div class="day-name">${dayNames[dow]}</div></td>
@@ -907,7 +888,6 @@ function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
     tr.dataset.emp = empIdx; tr.dataset.day = day;
     if (excludeCount) { tr.dataset.excludeCount = '1'; tr.classList.add('previous-month','hidden'); }
     if (isPast) { tr.classList.add('hidden'); tr.classList.add('past'); }
-    tr.style.cursor = 'pointer';
     // Employee names are the explicit MSS app launch targets.
     tr.innerHTML = `
       <td class="day-num">${day}</td>
@@ -957,25 +937,6 @@ if (todayTableRow) {
 }
 
 
-function startHintClickAnimation() {
-  const target = document.querySelector('#tableBody tr.today .emp-cell');
-  if (!target) return;
-
-  const hint = document.createElement('span');
-  hint.className = 'hint-pointer';
-  hint.innerHTML = '👆';
-  target.appendChild(hint);
-
-  const playHint = () => {
-    hint.classList.remove('active');
-    void hint.offsetWidth;
-    hint.classList.add('active');
-  };
-
-  setTimeout(playHint, 1000);
-  setInterval(playHint, 10000);
-}
-startHintClickAnimation();
 
 // ---- فلاتر ----
 const counts=[0,0,0,0];
@@ -1076,37 +1037,6 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
 </script>
 
 
-<script>
-// فتح MSS من Chrome على Android عبر Intent قياسي مع رابط رجوع آمن.
-(function () {
-  const fallback = window.location.href.split('#')[0];
-
-  function openMSS(event) {
-    const target = event.target.closest('.emp-cell, #dutySummaryName, #nextDutySummaryName');
-    if (!target) return;
-
-    event.preventDefault();
-    event.stopPropagation();
-
-    if (!/Android/i.test(navigator.userAgent)) {
-      alert('فتح تطبيق MSS يتطلب هاتف Android مثبتاً عليه التطبيق.');
-      return;
-    }
-
-    const intent = 'intent://#Intent;'
-      + 'scheme=mss;'
-      + 'action=android.intent.action.MAIN;'
-      + 'category=android.intent.category.LAUNCHER;'
-      + 'package=com.example.mss;'
-      + 'component=com.example.mss/.MainActivity;'
-      + 'S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
-
-    window.location.href = intent;
-  }
-
-  document.addEventListener('click', openMSS, true);
-})();
-</script>
 
 </body>
 </html>
