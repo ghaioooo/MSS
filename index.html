@@ -889,7 +889,7 @@ function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
     tdWrap.colSpan = 4;
     tdWrap.style.cssText = 'padding:0;background:transparent;border:none';
     tdWrap.innerHTML = `
-      <div class="today-row-wrap" style="--row-color:${emp.color};cursor:pointer" onclick="window.open('https://teknocore.qi.iq','_blank')">
+      <div class="today-row-wrap" style="--row-color:${emp.color};cursor:pointer" onclick="">
         <table><tr>
           <td style="width:48px"><span class="day-num-ring" style="--ring-color:${emp.color}">${day}</span></td>
           <td style="width:90px"><div class="day-name">${dayNames[dow]}</div></td>
@@ -912,7 +912,7 @@ function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
     if (excludeCount) { tr.dataset.excludeCount = '1'; tr.classList.add('previous-month','hidden'); }
     if (isPast) { tr.classList.add('hidden'); tr.classList.add('past'); }
     tr.style.cursor = 'pointer';
-    tr.onclick = () => window.open('https://teknocore.qi.iq','_blank');
+    // Employee names are the explicit MSS app launch targets.
     tr.innerHTML = `
       <td class="day-num">${day}</td>
       <td><div class="day-name">${dayNames[dow]}</div></td>
@@ -1081,20 +1081,23 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
 
 
 <script>
-// Open MSS from an explicit name click. Other row clicks retain their original destination.
+// Launch the installed MSS Android app when an employee name is tapped.
 (function configureMSSAppLinks() {
-  const website = 'https://teknocore.qi.iq';
   const isAndroid = /Android/i.test(navigator.userAgent);
-  const appIntent = 'intent://#Intent;package=com.example.mss;scheme=https;S.browser_fallback_url=' + encodeURIComponent(website) + ';end';
+  const fallbackUrl = window.location.href;
+  const appIntent = 'intent://launch#Intent;scheme=mss;package=com.example.mss;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;component=com.example.mss/.MainActivity;S.browser_fallback_url=' + encodeURIComponent(fallbackUrl) + ';end';
+
   document.querySelectorAll('#tableBody .emp-cell, #dutySummaryName, #nextDutySummaryName').forEach(element => {
     Array.from(element.childNodes).forEach(node => {
       if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
       const link = document.createElement('a');
       link.className = 'mss-app-link';
       link.textContent = node.textContent;
-      link.href = isAndroid ? appIntent : website;
-      link.title = isAndroid ? 'فتح تطبيق MSS أو الموقع' : 'فتح موقع MSS';
-      if (!isAndroid) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      link.href = isAndroid ? appIntent : fallbackUrl;
+      link.title = isAndroid ? 'فتح تطبيق MSS' : 'تطبيق MSS على Android';
+      if (!isAndroid) {
+        link.addEventListener('click', event => event.preventDefault());
+      }
       link.addEventListener('click', event => event.stopPropagation());
       node.replaceWith(link);
     });
