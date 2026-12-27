@@ -525,6 +525,18 @@
   .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; cursor:pointer; }
   .mss-app-link:hover { text-decoration:underline; text-underline-offset:4px; }
   .emp-cell { cursor:pointer; }
+
+  /* واجهة جدول مباشرة دون القائمة الجانبية أو الرأس العلوي */
+  body { padding: 12px 10px 24px; }
+  .mss-sidebar, .visually-hidden-header { display:none !important; }
+  .schedule-dropdown {
+    width:min(100%,900px); margin:0 auto;
+    border:0; border-radius:0; background:transparent;
+    box-shadow:none; overflow:visible;
+  }
+  .schedule-dropdown > summary { display:none !important; }
+  .schedule-dropdown-content { padding:0; }
+
 </style>
 
 </head>
@@ -538,17 +550,9 @@
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" aria-label="تشغيل أو إيقاف الثلج" title="الثلج">❄️</button>
 
-<aside class="mss-sidebar" aria-label="التنقل الرئيسي">
-  <div class="mss-brand"><span class="mss-wordmark" dir="ltr">MSS</span><span class="mss-brand-caption">متابعة التكتات<br>جدول مناوبات الفريق</span></div>
-  <div class="mss-nav-title">مساحة العمل</div>
-  <details class="mss-nav"><summary>القائمة الرئيسية</summary><nav aria-label="أقسام الجدول">
-    <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>نظرة عامة</a>
-    <a href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/></svg>جدول المناوبات</a>
-  </nav></details>
-  <div class="mss-sidebar-note"><strong>جدول متابعة تكتات MSS</strong>التناوب اليومي للموظفين<br>الشهر الحالي والأيام السابقة</div>
-</aside>
+
 <main class="mss-main" id="overview">
-<header>
+<header class="visually-hidden-header">
   <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
   <div class="mss-brand" aria-label="MSS"><img class="mss-brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cg%20fill%3D%22%23ffc900%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M320%2070a250%20250%200%201%200%200%20500%20250%20250%200%200%200%200-500Zm0%20105a145%20145%200%201%201%200%20290%20145%20145%200%200%201%200-290Z%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%2F%3E%3Crect%20x%3D%22385%22%20y%3D%22350%22%20width%3D%22105%22%20height%3D%22300%22%20rx%3D%2252.5%22%20transform%3D%22rotate(-43%20437.5%20500)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="شعار MSS"><h1>MSS</h1></div>
   <p>جدول الشهر الحالي | التناوب اليومي للموظفين</p>
@@ -575,8 +579,8 @@
 </div>
 </header>
 
-<details class="schedule-dropdown" id="schedule">
-  <summary><span>عرض جدول المناوبات والتفاصيل</span></summary>
+<details class="schedule-dropdown" id="schedule" open>
+  <summary aria-hidden="true"><span>عرض جدول المناوبات والتفاصيل</span></summary>
   <div class="schedule-dropdown-content">
     <p class="mss-table-hint">اختر الموظف لتصفية المناوبات. اضغط على أي يوم لفتح نظام التكتات.</p>
 <!-- وضع الشهر -->
@@ -1102,7 +1106,6 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
     }
 
     const intent = 'intent://launch/#Intent;scheme=https;package=com.example.mss;'
-      + 'component=com.example.mss/.MainActivity;'
       + 'action=android.intent.action.MAIN;'
       + 'category=android.intent.category.LAUNCHER;'
       + 'S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
