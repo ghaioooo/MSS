@@ -1093,10 +1093,10 @@ try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
       return;
     }
 
-    const intent = 'intent://launch/#Intent;scheme=https;package=com.example.mss;'
-      + 'component=com.example.mss/.MainActivity;'
+    const intent = 'intent://#Intent;'
       + 'action=android.intent.action.MAIN;'
       + 'category=android.intent.category.LAUNCHER;'
+      + 'package=com.example.mss;'
       + 'S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
 
     window.location.href = intent;
