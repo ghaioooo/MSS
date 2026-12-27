@@ -519,6 +519,8 @@
   }
   @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
+  .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; }
+  .mss-app-link:hover { text-decoration:underline; text-underline-offset:4px; }
 </style>
 
 </head>
@@ -1075,6 +1077,29 @@ if ('serviceWorker' in navigator) {
   }).catch(error => console.warn('Could not unregister old push worker:', error));
 }
 try { localStorage.removeItem('tek_push_employee'); } catch (error) {}
+</script>
+
+
+<script>
+// Open MSS from an explicit name click. Other row clicks retain their original destination.
+(function configureMSSAppLinks() {
+  const website = 'https://teknocore.qi.iq';
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const appIntent = 'intent://#Intent;package=com.example.mss;scheme=https;S.browser_fallback_url=' + encodeURIComponent(website) + ';end';
+  document.querySelectorAll('#tableBody .emp-cell, #dutySummaryName, #nextDutySummaryName').forEach(element => {
+    Array.from(element.childNodes).forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+      const link = document.createElement('a');
+      link.className = 'mss-app-link';
+      link.textContent = node.textContent;
+      link.href = isAndroid ? appIntent : website;
+      link.title = isAndroid ? 'فتح تطبيق MSS أو الموقع' : 'فتح موقع MSS';
+      if (!isAndroid) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      link.addEventListener('click', event => event.stopPropagation());
+      node.replaceWith(link);
+    });
+  });
+})();
 </script>
 
 </body>
