@@ -385,6 +385,140 @@
     .duty-summary-date { font-size:.59rem; }
   }
 
+
+  /* MSS presentation layer — original schedule logic remains unchanged. */
+  :root { --bg:#101011; --surface:#1b1b1d; --card:#242426; --accent:#e9bb48;
+    --text:#f4f3ef; --muted:#aaa8a0; --today:#e9bb4810; --today-border:#e9bb48; }
+  html { scroll-behavior:smooth; scroll-padding-top:24px; }
+  body { padding:0; background:radial-gradient(ellipse at 10% 0%,#e9bb4807,transparent 55%),#101011; }
+  body > .mss-sidebar { position:fixed!important; inset:0 0 0 auto; width:248px; z-index:10!important;
+    background:#171718; border-inline-end:1px solid #ffffff0c; padding:36px 24px; display:flex; flex-direction:column; }
+  .mss-brand { display:flex; gap:12px; align-items:center; margin-bottom:44px; }
+  .mss-wordmark { font-size:32px; font-weight:900; color:var(--accent); letter-spacing:1px; line-height:1.3; }
+  .mss-brand-caption { color:var(--muted); font-size:11px; line-height:1.9; }
+  .mss-nav-title { color:#8f8d86; font-size:11px; margin:0 12px 12px; }
+  .mss-nav summary { display:none; }
+  .mss-nav:not([open]) > nav { display:block; }
+  .mss-nav::details-content { content-visibility:visible; }
+  #loadingScreen.done { display:none; }
+  .mss-nav a { display:flex; gap:12px; align-items:center; padding:13px 14px; border-radius:10px;
+    color:#c3c1ba; text-decoration:none; font-size:13px; margin-bottom:6px; border:1px solid transparent; }
+  .mss-nav a:first-child { background:#e9bb4810; color:#e9bb48; border-color:#e9bb4825; }
+  .mss-nav a:hover { background:#ffffff07; color:#fff; }
+  .mss-nav svg { width:18px; height:18px; flex-shrink:0; }
+  .mss-sidebar-note { margin-top:auto; padding-top:24px; border-top:1px solid #ffffff0c; color:#aaa8a0; font-size:11px; line-height:2; }
+  .mss-sidebar-note strong { display:block; color:#ddd9cd; font-size:12px; }
+  .mss-main { margin-inline-start:248px; padding:40px clamp(24px,4vw,64px) 64px; max-width:1600px; }
+  header { text-align:right; margin:0; }
+  .mss-eyebrow { display:flex; gap:8px; align-items:center; color:#b9b6ac; font-size:11px; margin-bottom:12px; }
+  .mss-eyebrow::before { content:""; width:6px; height:6px; background:var(--accent); border-radius:50%; }
+  header h1 { background:none; -webkit-text-fill-color:initial; color:var(--text); filter:none;
+    font-size:clamp(21px,2.4vw,30px); letter-spacing:-.5px; line-height:1.8; }
+  header p { font-size:13px; margin-top:4px; color:var(--muted); }
+  .header-widgets { width:100%; margin:30px 0 0; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .header-widget { min-height:112px; padding:20px; border-radius:14px; background:linear-gradient(120deg,#222223,#1b1b1d);
+    border:1px solid #ffffff0e; box-shadow:none; align-items:flex-start; text-align:right; }
+  .clock-widget { border-color:#ffffff0e; gap:10px; }
+  .clock-caption,.weather-caption { font-size:11px; color:#b4b1a8; }
+  .clock-caption::before { background:#e9bb48; box-shadow:none; }
+  #liveClock { color:#f5f2e9; font-size:28px; letter-spacing:2px; direction:ltr; }
+  .clock-date { color:#b4b1a8; font-size:11px; white-space:normal; }
+  #weatherBtn { background:linear-gradient(120deg,#26231c,#1b1b1d); border-color:#e9bb4820; gap:12px; }
+  #weatherBtn:hover { background:linear-gradient(120deg,#2c271e,#1b1b1d); border-color:#e9bb4855; transform:none; }
+  #weatherValue { font-size:22px; white-space:normal; line-height:1.65; overflow-wrap:anywhere; }
+  .duty-cards { gap:16px; margin:0; }
+  .duty-summary { background:linear-gradient(120deg,#222223,#1b1b1d); border:1px solid #ffffff0e;
+    border-inline-start:3px solid var(--duty-color); border-radius:14px; padding:20px; min-height:100px; box-shadow:none; }
+  .duty-summary-label { color:#b4b1a8; font-size:11px; margin-bottom:8px; }
+  .duty-summary-name { font-size:20px; line-height:1.5; }
+  .duty-summary-date { font-size:11px; color:#c3bfb3; background:#ffffff04; border:1px solid #ffffff0b; padding:6px 9px; border-radius:8px; }
+  .schedule-dropdown { width:100%; margin:30px 0 0; border:1px solid #ffffff10; border-radius:16px; background:#18181a; box-shadow:none; }
+  .schedule-dropdown > summary { padding:22px 24px; font-size:15px; color:#f4f3ef; }
+  .schedule-dropdown > summary::after { color:var(--accent); }
+  .schedule-dropdown[open] > summary { border-color:#ffffff0b; }
+  .schedule-dropdown-content { padding:20px 24px 24px; }
+  .mss-table-hint { font-size:11px; color:var(--muted); margin:0 0 18px; line-height:2; }
+  .filters { max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 22px; padding:0; }
+  .filter-btn { background:#222224; border-color:#ffffff10; border-radius:9px; min-height:46px; padding:8px 12px; font-size:12px; gap:8px; }
+  .filter-btn:hover { border-color:#e9bb4855; box-shadow:none; transform:none; }
+  .filter-btn.active { background:#e9bb480c; border-color:var(--btn-color,var(--accent)); box-shadow:none; }
+  .filter-btn.active-all { --btn-color:var(--accent); background:#e9bb4810; }
+  .filter-btn.active-all .btn-dot { background:var(--accent)!important; }
+  .count-badge { font-size:10px; color:#b9b6ac; padding:1px 7px; }
+  .past-filter-btn { color:#d4c8a5; border-color:#e9bb4820; }
+  .past-filter-btn.showing { background:#e9bb4810; color:#f2d580; border-color:#e9bb4855; }
+  table { max-width:none; border-spacing:0 4px; }
+  thead th { background:#222224; color:#b5b2a8; font-size:12px; padding:14px 12px; }
+  thead th:first-child { border-radius:0 8px 8px 0; }
+  thead th:last-child { border-radius:8px 0 0 8px; }
+  tbody td { background:#1d1d1f; padding:14px 12px; border-color:#ffffff04; font-size:13px; }
+  tbody td:first-child { border-radius:0 8px 8px 0; }
+  tbody td:last-child { border-radius:8px 0 0 8px; }
+  tbody tr:hover { transform:none; }
+  tbody tr:hover td { background:#252525; }
+  tr.past td { opacity:.72; background:#19191b; }
+  .month-sep-line { padding:12px 4px; color:#b9b6ac; font-size:12px; }
+  .day-name,.date-str { color:#b5b2a8; font-size:12px; }
+  .today-row-wrap { max-width:none; border-radius:10px; background:#e9bb4808; }
+  .today-row-wrap::before { animation:none; background:linear-gradient(90deg,#e9bb4840,#e9bb4880); }
+  .today-row-wrap::after { background:none; }
+  .today-badge { background:#e9bb48; color:#171717; font-size:10px; }
+  .day-num-ring { background:#e9bb4812; color:#f2d580; border-radius:8px; }
+  #bgCanvas { opacity:.12; }
+  #snowCanvas { opacity:.2; }
+  #snowToggle { width:40px; height:40px; background:#242426; color:var(--accent); border-color:#e9bb4830; box-shadow:0 4px 16px #0004; }
+  #emptyMsg { padding:40px 12px; color:#c3bfb3; }
+  a:focus-visible,summary:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+  @media(max-width:900px) {
+    body > .mss-sidebar { position:relative!important; inset:auto; width:100%; padding:18px 20px; border-inline-end:0; border-bottom:1px solid #ffffff10; display:block; }
+    .mss-brand { margin:0; }
+    .mss-wordmark { font-size:25px; }
+    .mss-brand-caption { font-size:10px; }
+    .mss-nav { margin-top:14px; }
+    .mss-nav summary { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#222224; border:1px solid #ffffff10; border-radius:8px; font-size:12px; cursor:pointer; }
+    .mss-nav summary::after { content:"⌄"; color:var(--accent); }
+    .mss-nav:not([open]) > nav { display:none; }
+    .mss-nav::details-content { content-visibility:hidden; }
+    .mss-nav[open]::details-content { content-visibility:visible; }
+    .mss-nav[open] > nav { margin-top:8px; }
+    .mss-nav-title,.mss-sidebar-note { display:none; }
+    .mss-main { margin:0; padding:26px 20px 60px; }
+  }
+  @media(max-width:520px) {
+    .mss-main { padding:24px 14px 60px; }
+    header h1 { font-size:20px; }
+    header p { font-size:11px; }
+    .header-widgets { margin-top:22px; gap:10px; }
+    .header-widget { padding:14px 12px; min-height:120px; border-radius:12px; }
+    #liveClock { font-size:23px; letter-spacing:1px; }
+    #weatherValue { font-size:15px; }
+    .clock-caption,.weather-caption { font-size:10px; }
+    .clock-date { font-size:10px; line-height:1.8; }
+    .duty-cards { gap:10px; }
+    .duty-summary { padding:14px 10px; flex-direction:column; align-items:flex-start; gap:10px; min-height:126px; }
+    .duty-summary-name { font-size:17px; }
+    .duty-summary-label,.duty-summary-date { font-size:10px; }
+    .schedule-dropdown { margin-top:22px; }
+    .schedule-dropdown > summary { padding:18px 14px; font-size:13px; }
+    .schedule-dropdown-content { padding:14px 10px; }
+    .mss-table-hint { font-size:10px; }
+    .filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:16px; }
+    .filter-btn { font-size:11px; padding:7px; gap:5px; min-height:44px; }
+    .count-badge { font-size:9px; padding:1px 4px; }
+    #monthView thead th { font-size:10px; padding:10px 3px; }
+    #tableBody td { padding:12px 4px; font-size:12px; }
+    #tableBody .day-name,#tableBody .date-str { font-size:10px; }
+    #tableBody .emp-cell { font-size:11px; }
+    .today-row-wrap table td { padding:12px 3px!important; font-size:11px; }
+    .today-row-wrap .day-name,.today-row-wrap .date-str { font-size:10px; }
+    .today-row-wrap table td:first-child { width:13%!important; }
+    .today-row-wrap table td:nth-child(2) { width:20%!important; }
+    .today-row-wrap table td:nth-child(3) { width:27%!important; }
+    .today-row-wrap table td:last-child { width:40%!important; }
+    .today-row-wrap .emp-cell { flex-wrap:wrap; gap:3px; }
+  }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
+
 </style>
 
 </head>
@@ -398,8 +532,19 @@
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" aria-label="تشغيل أو إيقاف الثلج" title="الثلج">❄️</button>
 
+<aside class="mss-sidebar" aria-label="التنقل الرئيسي">
+  <div class="mss-brand"><span class="mss-wordmark" dir="ltr">MSS</span><span class="mss-brand-caption">متابعة التكتات<br>جدول مناوبات الفريق</span></div>
+  <div class="mss-nav-title">مساحة العمل</div>
+  <details class="mss-nav"><summary>القائمة الرئيسية</summary><nav aria-label="أقسام الجدول">
+    <a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>نظرة عامة</a>
+    <a href="#schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/></svg>جدول المناوبات</a>
+  </nav></details>
+  <div class="mss-sidebar-note"><strong>جدول متابعة تكتات MSS</strong>التناوب اليومي للموظفين<br>الشهر الحالي والأيام السابقة</div>
+</aside>
+<main class="mss-main" id="overview">
 <header>
-  <h1>جدول متابعة تكتات MSS ❄️</h1>
+  <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
+  <h1>جدول متابعة تكتات MSS</h1>
   <p>جدول الشهر الحالي | التناوب اليومي للموظفين</p>
   <div class="header-widgets">
     <div class="header-widget clock-widget" aria-label="الوقت المحلي">
@@ -424,9 +569,10 @@
 </div>
 </header>
 
-<details class="schedule-dropdown">
+<details class="schedule-dropdown" id="schedule" open>
   <summary><span>عرض جدول المناوبات والتفاصيل</span></summary>
   <div class="schedule-dropdown-content">
+    <p class="mss-table-hint">اختر الموظف لتصفية المناوبات. اضغط على أي يوم لفتح نظام التكتات.</p>
 <!-- وضع الشهر -->
 <div class="month-view" id="monthView">
   <div class="filters" id="filters"></div>
@@ -440,6 +586,7 @@
   </div>
 </details>
 
+</main>
 <script>
 const loaderStart = performance.now();
 
