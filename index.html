@@ -838,7 +838,8 @@ const previousMonthDate=new Date(currentYear,currentMonth-1,1);
 const previousYear=previousMonthDate.getFullYear(),previousMonth=previousMonthDate.getMonth();
 const daysInMonth=(year,month)=>new Date(year,month+1,0).getDate();
 document.title=`جدول متابعة تكتات MSS - ${monthNames[currentMonth]} ${currentYear}`;
-document.querySelector('header p').textContent=`جدول ${monthNames[currentMonth]} ${currentYear} | التناوب اليومي للموظفين`;
+const headerSubtitle = document.querySelector('.mss-eyebrow');
+if (headerSubtitle) headerSubtitle.textContent=`جدول ${monthNames[currentMonth]} ${currentYear} | التناوب اليومي للموظفين`;
 
 function updateLocalClock() {
   const localNow = new Date();
