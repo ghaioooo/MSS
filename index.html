@@ -182,7 +182,7 @@
   .dot-3 { background: #fb923c; }
   .day-name { color: var(--muted); font-size: 0.78rem; }
   .day-num  { font-weight: 700; font-size: 1rem; }
-  .date-str { color: #94a3b8; font-size: 0.78rem; direction: ltr; display: inline-block; }
+  .date-str { color: #94a3b8; font-size: 0.78rem; direction: ltr; unicode-bidi: isolate; display: inline-block; text-align:right; }
   .emp-cell { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 
   .particle { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--emp-color, #00d4ff); pointer-events: none; animation: float-particle 3s ease-in-out infinite; opacity: 0; }
@@ -823,6 +823,14 @@ const employees = [
 
 const dayNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
+// توحيد عرض جميع التواريخ بصيغة يوم-شهر-سنة.
+function formatDateDMY(date) {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+  return `${day}-${month}-${year}`;
+}
+
 const now   = new Date();
 const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 const monthNames=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -843,7 +851,7 @@ function updateLocalClock() {
   const clockElement = document.getElementById('liveClock');
   if (clockElement) clockElement.textContent = [time.hour, time.minute, time.second].map(value => String(value).padStart(2, '0')).join(':');
   const dateElement = document.getElementById('liveDate');
-  if (dateElement) dateElement.textContent = localNow.toLocaleDateString('ar-IQ', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Baghdad' });
+  if (dateElement) dateElement.textContent = formatDateDMY(localNow);
   const iraqHour = Number(new Intl.DateTimeFormat('en-US', { hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad' }).format(localNow));
   const greeting = document.getElementById('greeting');
   if (greeting) greeting.textContent = iraqHour >= 5 && iraqHour < 12 ? 'صباح الخير ☀️' : 'مساء الخير 🌙';
@@ -932,14 +940,14 @@ const nextDutySummaryName = document.getElementById('nextDutySummaryName');
 const nextDutySummaryDate = document.getElementById('nextDutySummaryDate');
 // يتم تحديث اسم المناوب اليوم لاحقاً مباشرةً من صف اليوم داخل الجدول، ليكون الجدول هو المصدر المعتمد.
 if (dutySummaryDate) {
-  dutySummaryDate.textContent = dutyToday.toLocaleDateString('ar-IQ', {day:'numeric',month:'short'});
+  dutySummaryDate.textContent = formatDateDMY(dutyToday);
 }
 if (nextDutySummaryName && employees[nextDutyIndex]) {
   nextDutySummaryName.textContent = employees[nextDutyIndex].name;
   document.getElementById('nextDutySummary').style.setProperty('--duty-color', employees[nextDutyIndex].color);
 }
 if (nextDutySummaryDate) {
-  nextDutySummaryDate.textContent = nextDutyDate.toLocaleDateString('ar-IQ', {day:'numeric',month:'short'});
+  nextDutySummaryDate.textContent = formatDateDMY(nextDutyDate);
 }
 
 
@@ -948,7 +956,7 @@ const tbody = document.getElementById('tableBody');
 function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
   const emp = employees[empIdx];
   const dow = date.getDay();
-  const dateStr = monthStr + String(day).padStart(2,'0');
+  const dateStr = formatDateDMY(date);
   if (isToday) {
     const wrapper = document.createElement('tr');
     wrapper.dataset.emp = empIdx; wrapper.dataset.day = day;
