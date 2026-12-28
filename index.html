@@ -58,15 +58,9 @@
     content:""; width:6px; height:6px; border-radius:50%;
     background:#35d6a0; box-shadow:0 0 8px #35d6a080;
   }
-  .analog-clock {
-    width:120px; height:120px; flex:0 0 120px; position:relative;
-    align-self:center; filter:drop-shadow(0 4px 10px #0006);
-  }
-  .analog-clock svg { display:block; width:100%; height:100%; overflow:visible; }
   .clock-date { display:block; color:#a9c4d8; font-size:.68rem; font-weight:700; line-height:1.2; letter-spacing:0; white-space:nowrap; }
   @media(max-width:520px) {
     .clock-widget { gap:4px; }
-    .analog-clock { width:90px; height:90px; flex-basis:90px; }
     .clock-date { font-size:.62rem; }
   }
   #weatherBtn {
@@ -541,6 +535,42 @@
   .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; cursor:pointer; }
   .mss-app-link:hover { text-decoration:underline; text-underline-offset:4px; }
   .emp-cell { cursor:pointer; }
+
+  /* Digital clock and compact filter-style info cards. */
+  .header-widget.clock-widget,
+  #weatherBtn {
+    min-height:96px; padding:12px 14px;
+    border:1px solid #ffffff0e; border-radius:11px;
+    background:linear-gradient(145deg,#222223,#1b1b1d);
+    box-shadow:none; text-align:center; align-items:center; justify-content:center;
+  }
+  .clock-widget { gap:5px; }
+  .clock-caption,.weather-caption { color:#b4b1a8; font-size:11px; }
+  .clock-caption::before { background:#e9bb48; box-shadow:none; }
+  .digital-clock {
+    display:block; color:#f5f2e9; font-size:clamp(25px,2.4vw,32px);
+    line-height:1.2; letter-spacing:2px; direction:ltr;
+    font-variant-numeric:tabular-nums; font-weight:900;
+  }
+  .clock-date,.weather-location {
+    color:#b4b1a8; font-size:10px; line-height:1.4;
+    white-space:normal; text-align:center;
+  }
+  #weatherBtn { gap:5px; cursor:pointer; }
+  #weatherBtn:hover { background:linear-gradient(145deg,#29292b,#1d1d1f); border-color:#ffffff25; transform:none; }
+  #weatherBtn:disabled { opacity:.65; cursor:wait; }
+  #weatherBtn .weather-caption::before { color:#e9bb48; }
+  #weatherValue {
+    width:100%; color:#f5f2e9; font-size:clamp(25px,2.4vw,32px);
+    line-height:1.2; font-weight:900; text-align:center; font-variant-numeric:tabular-nums;
+  }
+  @media(max-width:600px) {
+    .header-widget.clock-widget,#weatherBtn { min-height:88px; padding:9px 7px; border-radius:10px; }
+    .digital-clock,#weatherValue { font-size:clamp(21px,5.5vw,27px); letter-spacing:1px; }
+    .clock-caption,.weather-caption { font-size:10px; }
+    .clock-date,.weather-location { font-size:9px; }
+  }
+
 </style>
 
 </head>
@@ -564,38 +594,7 @@
   <div class="header-widgets">
     <div class="header-widget clock-widget" aria-label="الوقت المحلي">
       <span class="clock-caption">الوقت الآن</span>
-      <div class="analog-clock" role="img" aria-label="ساعة عقارب بتوقيت العراق">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="dialGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#203b50"/><stop offset="100%" stop-color="#101d2c"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="47" fill="url(#dialGradient)" stroke="#54d6c5" stroke-opacity=".75" stroke-width="1.8"/>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#b8d8df" stroke-opacity=".22" stroke-width=".7"/>
-          <g stroke="#d7e8ed" stroke-width="1.5" stroke-linecap="round">
-            <path d="M50 8v5 M92 50h-5 M50 92v-5 M8 50h5"/>
-          </g>
-          <g fill="#eaf5f4" font-size="7" font-weight="700" text-anchor="middle" dominant-baseline="middle">
-            <text x="50" y="16">12</text>
-            <text x="67" y="20.6">1</text>
-            <text x="79.4" y="33">2</text>
-            <text x="84" y="50">3</text>
-            <text x="79.4" y="67">4</text>
-            <text x="67" y="79.4">5</text>
-            <text x="50" y="84">6</text>
-            <text x="33" y="79.4">7</text>
-            <text x="20.6" y="67">8</text>
-            <text x="16" y="50">9</text>
-            <text x="20.6" y="33">10</text>
-            <text x="33" y="20.6">11</text>
-          </g>
-          <g id="hourHand"><path d="M50 52 L50 32" stroke="#f4d18a" stroke-width="4" stroke-linecap="round"/></g>
-          <g id="minuteHand"><path d="M50 53 L50 20" stroke="#f4f7f3" stroke-width="2.5" stroke-linecap="round"/></g>
-          <g id="secondHand"><path d="M50 58 L50 15" stroke="#42dbc0" stroke-width="1.15" stroke-linecap="round"/></g>
-          <circle cx="50" cy="50" r="3.5" fill="#42dbc0" stroke="#102333" stroke-width="1.2"/>
-        </svg>
-      </div>
+      <strong id="liveClock" class="digital-clock" aria-label="الوقت الحالي بتوقيت العراق">--:--:--</strong>
       <span id="liveDate" class="clock-date"></span>
     </div>
     <button class="header-widget" id="weatherBtn" type="button" aria-label="اضغط لعرض درجة الحرارة">
@@ -841,13 +840,8 @@ function updateLocalClock() {
     hourCycle:'h23', timeZone:'Asia/Baghdad'
   }).formatToParts(localNow);
   const time = Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
-  const hour = time.hour % 12, minute = time.minute, second = time.second;
-  const hourHand = document.getElementById('hourHand');
-  const minuteHand = document.getElementById('minuteHand');
-  const secondHand = document.getElementById('secondHand');
-  if (hourHand) hourHand.setAttribute('transform', `rotate(${hour * 30 + minute * .5} 50 50)`);
-  if (minuteHand) minuteHand.setAttribute('transform', `rotate(${minute * 6 + second * .1} 50 50)`);
-  if (secondHand) secondHand.setAttribute('transform', `rotate(${second * 6} 50 50)`);
+  const clockElement = document.getElementById('liveClock');
+  if (clockElement) clockElement.textContent = [time.hour, time.minute, time.second].map(value => String(value).padStart(2, '0')).join(':');
   const dateElement = document.getElementById('liveDate');
   if (dateElement) dateElement.textContent = localNow.toLocaleDateString('ar-IQ', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Baghdad' });
   const iraqHour = Number(new Intl.DateTimeFormat('en-US', { hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad' }).format(localNow));
