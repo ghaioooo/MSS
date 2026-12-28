@@ -78,6 +78,10 @@
     line-height:1.2; font-weight:900; white-space:nowrap;
     font-variant-numeric:tabular-nums;
   }
+  .weather-location {
+    display:block; color:#b9c7d5; font-size:.7rem; font-weight:700;
+    line-height:1.3; white-space:normal;
+  }
   #weatherBtn:hover { border-color:#e9b65a70; background:linear-gradient(145deg,#413526,#1b2435); transform:translateY(-1px); }
   #weatherBtn:disabled { opacity:.65; cursor:wait; }
   @media(max-width:520px) {
@@ -542,6 +546,7 @@
     <button class="header-widget" id="weatherBtn" type="button" aria-label="اضغط لعرض درجة الحرارة">
       <span class="weather-caption">درجة الحرارة</span>
       <strong id="weatherValue">--°C</strong>
+      <span id="weatherLocation" class="weather-location">العمارة – ميسان</span>
     </button>
     <div class="duty-cards">
       <div class="duty-summary" id="dutySummary" aria-live="polite">
@@ -789,7 +794,22 @@ setInterval(updateLocalClock, 1000);
 
 const weatherButton = document.getElementById('weatherBtn');
 const weatherValue = document.getElementById('weatherValue');
+const weatherLocation = document.getElementById('weatherLocation');
 let weatherCoordinates = null;
+async function loadWeatherLocation(latitude, longitude) {
+  try {
+    const params = new URLSearchParams({ latitude, longitude, localityLanguage:'ar' });
+    const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?${params.toString()}`);
+    if (!response.ok) throw new Error('location lookup failed');
+    const place = await response.json();
+    const city = place.city || place.locality || place.localityInfo?.administrative?.[0]?.name;
+    const region = place.principalSubdivision;
+    const parts = [city, region].filter(Boolean);
+    if (parts.length) weatherLocation.textContent = [...new Set(parts)].join(' – ');
+  } catch {
+    weatherLocation.textContent = 'العمارة – ميسان';
+  }
+}
 async function loadCurrentTemperature(latitude, longitude) {
   weatherValue.textContent = 'جارٍ جلب الحرارة...';
   const params = new URLSearchParams({ latitude, longitude, current:'temperature_2m', timezone:'auto' });
@@ -799,6 +819,7 @@ async function loadCurrentTemperature(latitude, longitude) {
   const temperature = weather.current && weather.current.temperature_2m;
   if (typeof temperature !== 'number') throw new Error('temperature unavailable');
   weatherValue.textContent = `${Math.round(temperature)}°C`;
+  loadWeatherLocation(latitude, longitude);
 }
 function requestWeatherLocation() {
   if (!navigator.geolocation) {
