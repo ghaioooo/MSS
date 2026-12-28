@@ -535,6 +535,20 @@
     #weatherValue { font-size:clamp(23px,6vw,28px); }
   }
 
+  .new-year-countdown {
+    position:relative; width:fit-content; max-width:100%; margin:12px auto 4px; padding:9px 16px 8px;
+    border:1px solid #e9bb4840; border-radius:12px; background:linear-gradient(120deg,#e9bb4810,#ffffff04);
+    color:#f5e5b5; text-align:center; box-shadow:0 5px 18px #0002;
+  }
+  .new-year-countdown[hidden] { display:none; }
+  .new-year-label { display:block; font-size:11px; font-weight:800; color:#e9c96e; margin-bottom:3px; }
+  .new-year-time { display:block; direction:ltr; font:900 clamp(19px,4vw,25px)/1.35 'Cairo',sans-serif; letter-spacing:2px; font-variant-numeric:tabular-nums; }
+  .new-year-units { display:flex; justify-content:center; gap:clamp(12px,3vw,23px); color:#a9a69b; font-size:9px; font-weight:700; }
+  .new-year-countdown.celebrating { border-color:#e9bb48a0; box-shadow:0 0 24px #e9bb4830; animation:new-year-glow .8s ease-in-out infinite alternate; }
+  .new-year-countdown.celebrating .new-year-label { font-size:14px; color:#ffe08a; }
+  @keyframes new-year-glow { from { transform:scale(1); } to { transform:scale(1.025); } }
+  @media(max-width:520px) { .new-year-countdown { margin-top:9px; padding:7px 12px; } .new-year-label { font-size:10px; } }
+
   .mss-brand { display:flex; align-items:center; justify-content:center; gap:10px; direction:ltr; width:fit-content; margin:0 auto 7px; }
   .mss-brand-logo { display:block; width:clamp(34px,7vw,46px); height:clamp(34px,7vw,46px); object-fit:contain; filter:drop-shadow(0 0 9px #ffc90038); flex:0 0 auto; }
   .mss-brand h1 { margin:0; line-height:1; font-size:clamp(1.8rem,5vw,2.45rem); letter-spacing:1.5px; }
@@ -559,6 +573,11 @@
 <header>
   <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
   <div class="mss-brand" aria-label="MSS"><img class="mss-brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22197%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-width%3D%22123%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%22197%22%20fill%3D%22none%22%20stroke%3D%22%23ffc900%22%20stroke-width%3D%22105%22%2F%3E%3Cpath%20d%3D%22M414%20414%20L520%20520%22%20fill%3D%22none%22%20stroke%3D%22%23000000%22%20stroke-width%3D%22132%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M414%20414%20L520%20520%22%20fill%3D%22none%22%20stroke%3D%22%23ffc900%22%20stroke-width%3D%22105%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%20fill%3D%22%23000000%22%20stroke%3D%22%23000000%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%20fill%3D%22%23ffc900%22%2F%3E%3C%2Fsvg%3E" alt="شعار MSS"><h1>MSS</h1></div>
+  <div id="newYearCountdown" class="new-year-countdown" aria-live="polite" hidden>
+    <span class="new-year-label">العد التنازلي لاستقبال 2027</span>
+    <span class="new-year-time" id="newYearTime">00 : 00 : 00 : 00</span>
+    <span class="new-year-units"><span>يوم</span><span>ساعة</span><span>دقيقة</span><span>ثانية</span></span>
+  </div>
   <p>جدول الشهر الحالي | التناوب اليومي للموظفين</p>
   <div id="greeting" class="greeting" aria-live="polite">أهلاً بكم</div>
   <div class="header-widgets">
@@ -856,6 +875,41 @@ function updateLocalClock() {
 }
 updateLocalClock();
 setInterval(updateLocalClock, 1000);
+
+// عدّ تنازلي لاستقبال 2027 وفق توقيت العراق (UTC+3).
+(function initNewYearCountdown() {
+  const panel = document.getElementById('newYearCountdown');
+  const label = panel?.querySelector('.new-year-label');
+  const time = document.getElementById('newYearTime');
+  if (!panel || !label || !time) return;
+  const target = Date.parse('2027-01-01T00:00:00+03:00');
+  const pad = value => String(value).padStart(2, '0');
+  function update() {
+    const remaining = target - Date.now();
+    if (remaining <= 0) {
+      clearInterval(timer);
+      if (remaining > -1500) {
+        label.textContent = 'كل عام وأنتم بخير — 2027 🎉';
+        time.textContent = '2027';
+        panel.classList.add('celebrating');
+        panel.hidden = false;
+        setTimeout(() => { panel.hidden = true; }, 8000);
+      } else {
+        panel.hidden = true;
+      }
+      return;
+    }
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    time.textContent = [days, hours, minutes, seconds].map(pad).join(' : ');
+    panel.hidden = false;
+  }
+  update();
+  const timer = setInterval(update, 1000);
+})();
 
 const weatherButton = document.getElementById('weatherBtn');
 const weatherValue = document.getElementById('weatherValue');
