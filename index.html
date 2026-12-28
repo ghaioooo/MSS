@@ -522,6 +522,61 @@
   .mss-app-link { color:inherit; text-decoration:none; border-radius:4px; cursor:pointer; }
   .mss-app-link:hover { text-decoration:underline; text-underline-offset:4px; }
   .emp-cell { cursor:pointer; }
+
+  /* رأس MSS المدمج: الهوية يميناً والوقت والحرارة يساراً */
+  .header-topbar {
+    display:flex; align-items:center; justify-content:space-between; gap:24px;
+    width:100%; min-height:112px; padding:18px 22px;
+    border:1px solid #ffffff10; border-radius:16px;
+    background:linear-gradient(110deg,#222223,#19191b);
+  }
+  .header-topbar .mss-brand {
+    direction:rtl; justify-content:flex-start; margin:0; gap:12px; width:auto;
+  }
+  .header-topbar .mss-brand-logo { width:clamp(46px,6vw,64px); height:clamp(46px,6vw,64px); }
+  .header-topbar .mss-brand h1 { font-size:clamp(30px,4vw,42px); }
+  .header-info {
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:7px; min-width:170px; text-align:left;
+  }
+  .digital-time-block { display:flex; flex-direction:column; align-items:flex-start; gap:1px; }
+  #liveClock {
+    color:#f5f2e9; font-size:clamp(27px,3.5vw,36px); font-weight:900;
+    letter-spacing:2px; line-height:1.25; font-variant-numeric:tabular-nums;
+  }
+  .digital-time-block .clock-caption { justify-content:flex-start; }
+  .clock-date { font-size:10px; color:#b4b1a8; }
+  .temperature-inline {
+    display:flex; flex-direction:row; align-items:center; justify-content:flex-start;
+    gap:7px; padding:0; border:0; background:transparent; color:var(--text);
+    font-family:'Cairo',sans-serif; cursor:pointer; text-align:left;
+  }
+  .temperature-inline .weather-caption { font-size:11px; }
+  .temperature-inline .weather-caption::before { content:"☀"; color:#e9bb48; }
+  #weatherValue { color:#f2d580; font-size:17px; font-weight:900; line-height:1.2; }
+  .temperature-inline .weather-location { color:#aaa8a0; font-size:10px; }
+  .temperature-inline:disabled { opacity:.65; cursor:wait; }
+  @media(max-width:520px) {
+    .header-topbar { min-height:88px; padding:12px 13px; gap:8px; border-radius:12px; }
+    .header-topbar .mss-brand { gap:7px; }
+    .header-topbar .mss-brand-logo { width:38px; height:38px; }
+    .header-topbar .mss-brand h1 { font-size:27px; }
+    .header-info { min-width:0; gap:5px; }
+    #liveClock { font-size:24px; letter-spacing:1px; }
+    .clock-date { font-size:9px; }
+    .temperature-inline { flex-wrap:wrap; gap:4px 6px; }
+    .temperature-inline .weather-caption { font-size:9px; }
+    #weatherValue { font-size:14px; }
+    .temperature-inline .weather-location { font-size:9px; }
+    .greeting { margin-top:10px; }
+  }
+  @media(max-width:360px) {
+    .header-topbar { padding:10px; }
+    .header-topbar .mss-brand-logo { width:32px; height:32px; }
+    .header-topbar .mss-brand h1 { font-size:23px; }
+    #liveClock { font-size:21px; }
+  }
+
 </style>
 
 </head>
@@ -539,62 +594,32 @@
 <main class="mss-main" id="overview">
 <header>
   <div class="mss-eyebrow">MSS / متابعة المناوبات</div>
-  <div class="mss-brand" aria-label="MSS"><img class="mss-brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cg%20fill%3D%22%23ffc900%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M320%2070a250%20250%200%201%200%200%20500%20250%20250%200%200%200%200-500Zm0%20105a145%20145%200%201%201%200%20290%20145%20145%200%200%201%200-290Z%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%2F%3E%3Crect%20x%3D%22385%22%20y%3D%22350%22%20width%3D%22105%22%20height%3D%22300%22%20rx%3D%2252.5%22%20transform%3D%22rotate(-43%20437.5%20500)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="شعار MSS"><h1>MSS</h1></div>
-  <p>جدول الشهر الحالي | التناوب اليومي للموظفين</p>
+  <div class="header-topbar">
+    <div class="mss-brand" aria-label="MSS"><img class="mss-brand-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%20640%22%3E%3Cg%20fill%3D%22%23ffc900%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M320%2070a250%20250%200%201%200%200%20500%20250%20250%200%200%200%200-500Zm0%20105a145%20145%200%201%201%200%20290%20145%20145%20145%200%200%201%200-290Z%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22320%22%20r%3D%2258%22%2F%3E%3Crect%20x%3D%22385%22%20y%3D%22350%22%20width%3D%22105%22%20height%3D%22300%22%20rx%3D%2252.5%22%20transform%3D%22rotate(-43%20437.5%20500)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="شعار MSS"><h1>MSS</h1></div>
+    <div class="header-info" aria-label="الوقت ودرجة الحرارة">
+      <div class="digital-time-block">
+        <span class="clock-caption">الوقت الآن</span>
+        <strong id="liveClock" dir="ltr">--:--:--</strong>
+        <span id="liveDate" class="clock-date"></span>
+      </div>
+      <button class="temperature-inline" id="weatherBtn" type="button" aria-label="اضغط لتحديث درجة الحرارة">
+        <span class="weather-caption">درجة الحرارة</span>
+        <strong id="weatherValue">--°C</strong>
+        <span id="weatherLocation" class="weather-location">العمارة – ميسان</span>
+      </button>
+    </div>
+  </div>
   <div id="greeting" class="greeting" aria-live="polite">أهلاً بكم</div>
-  <div class="header-widgets">
-    <div class="header-widget clock-widget" aria-label="الوقت المحلي">
-      <span class="clock-caption">الوقت الآن</span>
-      <div class="analog-clock" role="img" aria-label="ساعة عقارب بتوقيت العراق">
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="dialGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#203b50"/><stop offset="100%" stop-color="#101d2c"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="47" fill="url(#dialGradient)" stroke="#54d6c5" stroke-opacity=".75" stroke-width="1.8"/>
-          <circle cx="50" cy="50" r="42" fill="none" stroke="#b8d8df" stroke-opacity=".22" stroke-width=".7"/>
-          <g stroke="#d7e8ed" stroke-width="1.5" stroke-linecap="round">
-            <path d="M50 8v5 M92 50h-5 M50 92v-5 M8 50h5"/>
-          </g>
-          <g fill="#eaf5f4" font-size="7" font-weight="700" text-anchor="middle" dominant-baseline="middle">
-            <text x="50" y="16">12</text>
-            <text x="67" y="20.6">1</text>
-            <text x="79.4" y="33">2</text>
-            <text x="84" y="50">3</text>
-            <text x="79.4" y="67">4</text>
-            <text x="67" y="79.4">5</text>
-            <text x="50" y="84">6</text>
-            <text x="33" y="79.4">7</text>
-            <text x="20.6" y="67">8</text>
-            <text x="16" y="50">9</text>
-            <text x="20.6" y="33">10</text>
-            <text x="33" y="20.6">11</text>
-          </g>
-          <g id="hourHand"><path d="M50 52 L50 32" stroke="#f4d18a" stroke-width="4" stroke-linecap="round"/></g>
-          <g id="minuteHand"><path d="M50 53 L50 20" stroke="#f4f7f3" stroke-width="2.5" stroke-linecap="round"/></g>
-          <g id="secondHand"><path d="M50 58 L50 15" stroke="#42dbc0" stroke-width="1.15" stroke-linecap="round"/></g>
-          <circle cx="50" cy="50" r="3.5" fill="#42dbc0" stroke="#102333" stroke-width="1.2"/>
-        </svg>
-      </div>
-      <span id="liveDate" class="clock-date"></span>
+  <div class="duty-cards">
+    <div class="duty-summary" id="dutySummary" aria-live="polite">
+      <div><div class="duty-summary-label">المناوب اليوم</div><div class="duty-summary-name" id="dutySummaryName">جارٍ تحديد المناوب...</div></div>
+      <div class="duty-summary-date" id="dutySummaryDate"></div>
     </div>
-    <button class="header-widget" id="weatherBtn" type="button" aria-label="اضغط لعرض درجة الحرارة">
-      <span class="weather-caption">درجة الحرارة</span>
-      <strong id="weatherValue">--°C</strong>
-      <span id="weatherLocation" class="weather-location">العمارة – ميسان</span>
-    </button>
-    <div class="duty-cards">
-      <div class="duty-summary" id="dutySummary" aria-live="polite">
-        <div><div class="duty-summary-label">المناوب اليوم</div><div class="duty-summary-name" id="dutySummaryName">جارٍ تحديد المناوب...</div></div>
-        <div class="duty-summary-date" id="dutySummaryDate"></div>
-      </div>
-      <div class="duty-summary next-duty-summary" id="nextDutySummary" aria-live="polite">
-        <div><div class="duty-summary-label">المناوب القادم</div><div class="duty-summary-name" id="nextDutySummaryName">جارٍ تحديد المناوب...</div></div>
-        <div class="duty-summary-date" id="nextDutySummaryDate"></div>
-      </div>
+    <div class="duty-summary next-duty-summary" id="nextDutySummary" aria-live="polite">
+      <div><div class="duty-summary-label">المناوب القادم</div><div class="duty-summary-name" id="nextDutySummaryName">جارٍ تحديد المناوب...</div></div>
+      <div class="duty-summary-date" id="nextDutySummaryDate"></div>
     </div>
-</div>
+  </div>
 </header>
 
 <details class="schedule-dropdown" id="schedule">
@@ -817,21 +842,20 @@ document.querySelector('header p').textContent=`جدول ${monthNames[currentMon
 
 function updateLocalClock() {
   const localNow = new Date();
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    hour:'2-digit', minute:'2-digit', second:'2-digit',
-    hourCycle:'h23', timeZone:'Asia/Baghdad'
-  }).formatToParts(localNow);
-  const time = Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
-  const hour = time.hour % 12, minute = time.minute, second = time.second;
-  const hourHand = document.getElementById('hourHand');
-  const minuteHand = document.getElementById('minuteHand');
-  const secondHand = document.getElementById('secondHand');
-  if (hourHand) hourHand.setAttribute('transform', `rotate(${hour * 30 + minute * .5} 50 50)`);
-  if (minuteHand) minuteHand.setAttribute('transform', `rotate(${minute * 6 + second * .1} 50 50)`);
-  if (secondHand) secondHand.setAttribute('transform', `rotate(${second * 6} 50 50)`);
+  const clockElement = document.getElementById('liveClock');
+  if (clockElement) {
+    clockElement.textContent = new Intl.DateTimeFormat('en-GB', {
+      hour:'2-digit', minute:'2-digit', second:'2-digit',
+      hourCycle:'h23', timeZone:'Asia/Baghdad'
+    }).format(localNow);
+  }
   const dateElement = document.getElementById('liveDate');
-  if (dateElement) dateElement.textContent = localNow.toLocaleDateString('ar-IQ', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Baghdad' });
-  const iraqHour = Number(new Intl.DateTimeFormat('en-US', { hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad' }).format(localNow));
+  if (dateElement) dateElement.textContent = localNow.toLocaleDateString('ar-IQ', {
+    weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Baghdad'
+  });
+  const iraqHour = Number(new Intl.DateTimeFormat('en-US', {
+    hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad'
+  }).format(localNow));
   const greeting = document.getElementById('greeting');
   if (greeting) greeting.textContent = iraqHour >= 5 && iraqHour < 12 ? 'صباح الخير ☀️' : 'مساء الخير 🌙';
 }
