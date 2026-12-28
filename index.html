@@ -823,12 +823,12 @@ const employees = [
 
 const dayNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 
-// توحيد عرض جميع التواريخ بصيغة يوم-شهر-سنة.
-function formatDateDMY(date) {
+// توحيد عرض جميع التواريخ بصيغة سنة-شهر-يوم.
+function formatDateYMD(date) {
   const day = String(date.getDate()).padStart(2, '0');
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const year = date.getFullYear();
-  return `${day}-${month}-${year}`;
+  return `${year}-${month}-${day}`;
 }
 
 const now   = new Date();
@@ -851,7 +851,7 @@ function updateLocalClock() {
   const clockElement = document.getElementById('liveClock');
   if (clockElement) clockElement.textContent = [time.hour, time.minute, time.second].map(value => String(value).padStart(2, '0')).join(':');
   const dateElement = document.getElementById('liveDate');
-  if (dateElement) dateElement.textContent = formatDateDMY(localNow);
+  if (dateElement) dateElement.textContent = formatDateYMD(localNow);
   const iraqHour = Number(new Intl.DateTimeFormat('en-US', { hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad' }).format(localNow));
   const greeting = document.getElementById('greeting');
   if (greeting) greeting.textContent = iraqHour >= 5 && iraqHour < 12 ? 'صباح الخير ☀️' : 'مساء الخير 🌙';
@@ -940,14 +940,14 @@ const nextDutySummaryName = document.getElementById('nextDutySummaryName');
 const nextDutySummaryDate = document.getElementById('nextDutySummaryDate');
 // يتم تحديث اسم المناوب اليوم لاحقاً مباشرةً من صف اليوم داخل الجدول، ليكون الجدول هو المصدر المعتمد.
 if (dutySummaryDate) {
-  dutySummaryDate.textContent = formatDateDMY(dutyToday);
+  dutySummaryDate.textContent = formatDateYMD(dutyToday);
 }
 if (nextDutySummaryName && employees[nextDutyIndex]) {
   nextDutySummaryName.textContent = employees[nextDutyIndex].name;
   document.getElementById('nextDutySummary').style.setProperty('--duty-color', employees[nextDutyIndex].color);
 }
 if (nextDutySummaryDate) {
-  nextDutySummaryDate.textContent = formatDateDMY(nextDutyDate);
+  nextDutySummaryDate.textContent = formatDateYMD(nextDutyDate);
 }
 
 
@@ -956,7 +956,7 @@ const tbody = document.getElementById('tableBody');
 function buildRow(date, day, monthStr, empIdx, isToday, isPast, excludeCount) {
   const emp = employees[empIdx];
   const dow = date.getDay();
-  const dateStr = formatDateDMY(date);
+  const dateStr = formatDateYMD(date);
   if (isToday) {
     const wrapper = document.createElement('tr');
     wrapper.dataset.emp = empIdx; wrapper.dataset.day = day;
