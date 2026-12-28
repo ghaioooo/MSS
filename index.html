@@ -59,13 +59,17 @@
     content:""; width:6px; height:6px; border-radius:50%;
     background:#35d6a0; box-shadow:0 0 8px #35d6a080;
   }
-  #liveClock {
-    display:block; color:#f0f8ff; font-size:clamp(1.45rem,4.5vw,1.85rem);
-    line-height:1.15; font-weight:900; white-space:nowrap;
-    letter-spacing:2px; font-variant-numeric:tabular-nums;
+  .analog-clock {
+    width:76px; height:76px; flex:0 0 76px; position:relative;
+    filter:drop-shadow(0 4px 10px #0006);
   }
-  .clock-date { display:block; color:#a9c4d8; font-size:.72rem; font-weight:700; line-height:1.2; letter-spacing:0; white-space:nowrap; }
-  @media(max-width:520px) { .clock-date { font-size:.66rem; } }
+  .analog-clock svg { display:block; width:100%; height:100%; overflow:visible; }
+  .clock-date { display:block; color:#a9c4d8; font-size:.68rem; font-weight:700; line-height:1.2; letter-spacing:0; white-space:nowrap; }
+  @media(max-width:520px) {
+    .clock-widget { gap:4px; }
+    .analog-clock { width:70px; height:70px; flex-basis:70px; }
+    .clock-date { font-size:.62rem; }
+  }
   #weatherBtn {
     flex-direction:column; gap:5px; width:100%; min-width:0;
     cursor:pointer; border-color:#e9b65a30;
@@ -541,7 +545,28 @@
   <div class="header-widgets">
     <div class="header-widget clock-widget" aria-label="الوقت المحلي">
       <span class="clock-caption">الوقت الآن</span>
-      <strong id="liveClock">--:--:--</strong>
+      <div class="analog-clock" role="img" aria-label="ساعة عقارب بتوقيت العراق">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="dialGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#203b50"/><stop offset="100%" stop-color="#101d2c"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="url(#dialGradient)" stroke="#54d6c5" stroke-opacity=".75" stroke-width="1.8"/>
+          <circle cx="50" cy="50" r="42" fill="none" stroke="#b8d8df" stroke-opacity=".22" stroke-width=".7"/>
+          <g stroke="#d7e8ed" stroke-width="1.5" stroke-linecap="round">
+            <path d="M50 8v5 M92 50h-5 M50 92v-5 M8 50h5"/>
+          </g>
+          <g fill="#eaf5f4" font-size="8" font-weight="700" text-anchor="middle" dominant-baseline="middle">
+            <text x="50" y="20">12</text><text x="80" y="50">3</text>
+            <text x="50" y="81">6</text><text x="20" y="50">9</text>
+          </g>
+          <g id="hourHand"><path d="M50 52 L50 32" stroke="#f4d18a" stroke-width="4" stroke-linecap="round"/></g>
+          <g id="minuteHand"><path d="M50 53 L50 20" stroke="#f4f7f3" stroke-width="2.5" stroke-linecap="round"/></g>
+          <g id="secondHand"><path d="M50 58 L50 15" stroke="#42dbc0" stroke-width="1.15" stroke-linecap="round"/></g>
+          <circle cx="50" cy="50" r="3.5" fill="#42dbc0" stroke="#102333" stroke-width="1.2"/>
+        </svg>
+      </div>
       <span id="liveDate" class="clock-date"></span>
     </div>
     <button class="header-widget" id="weatherBtn" type="button" aria-label="اضغط لعرض درجة الحرارة">
@@ -780,10 +805,20 @@ const daysInMonth=(year,month)=>new Date(year,month+1,0).getDate();
 document.title=`جدول متابعة تكتات MSS - ${monthNames[currentMonth]} ${currentYear}`;
 document.querySelector('header p').textContent=`جدول ${monthNames[currentMonth]} ${currentYear} | التناوب اليومي للموظفين`;
 
-const clockFormatter = new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, numberingSystem:'latn' });
 function updateLocalClock() {
   const localNow = new Date();
-  document.getElementById('liveClock').textContent = clockFormatter.format(localNow);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    hour:'2-digit', minute:'2-digit', second:'2-digit',
+    hourCycle:'h23', timeZone:'Asia/Baghdad'
+  }).formatToParts(localNow);
+  const time = Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+  const hour = time.hour % 12, minute = time.minute, second = time.second;
+  const hourHand = document.getElementById('hourHand');
+  const minuteHand = document.getElementById('minuteHand');
+  const secondHand = document.getElementById('secondHand');
+  if (hourHand) hourHand.setAttribute('transform', `rotate(${hour * 30 + minute * .5} 50 50)`);
+  if (minuteHand) minuteHand.setAttribute('transform', `rotate(${minute * 6 + second * .1} 50 50)`);
+  if (secondHand) secondHand.setAttribute('transform', `rotate(${second * 6} 50 50)`);
   const dateElement = document.getElementById('liveDate');
   if (dateElement) dateElement.textContent = localNow.toLocaleDateString('ar-IQ', { weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Baghdad' });
   const iraqHour = Number(new Intl.DateTimeFormat('en-US', { hour:'2-digit', hourCycle:'h23', timeZone:'Asia/Baghdad' }).format(localNow));
