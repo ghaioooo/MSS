@@ -515,6 +515,26 @@
   }
   @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } }
 
+  /* Center and emphasize the temperature inside its card. */
+  #weatherBtn {
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:5px;
+  }
+  #weatherBtn .weather-caption,
+  #weatherBtn .weather-location { text-align:center; }
+  #weatherValue {
+    width:100%;
+    text-align:center;
+    font-size:clamp(28px,3.2vw,36px);
+    line-height:1.25;
+    font-weight:900;
+  }
+  @media(max-width:520px) {
+    #weatherValue { font-size:clamp(23px,6vw,28px); }
+  }
+
   .mss-brand { display:flex; align-items:center; justify-content:center; gap:10px; direction:ltr; width:fit-content; margin:0 auto 7px; }
   .mss-brand-logo { display:block; width:clamp(34px,7vw,46px); height:clamp(34px,7vw,46px); object-fit:contain; filter:drop-shadow(0 0 9px #ffc90038); flex:0 0 auto; }
   .mss-brand h1 { margin:0; line-height:1; font-size:clamp(1.8rem,5vw,2.45rem); letter-spacing:1.5px; }
