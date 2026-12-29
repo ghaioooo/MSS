@@ -427,6 +427,52 @@
   .schedule-dropdown > summary::after { color:var(--accent); }
   .schedule-dropdown[open] > summary { border-color:#ffffff0b; }
   .schedule-dropdown-content { padding:20px 24px 24px; }
+
+  /* قوائم الوصول السريع: جدول المناوبات والاستمارات */
+  .quick-dropdowns {
+    display:grid; grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);
+    align-items:start; gap:14px; margin-top:30px;
+  }
+  .quick-dropdowns > .schedule-dropdown { width:100%; min-width:0; margin:0; }
+  .forms-dropdown > summary { gap:10px; }
+  .forms-count {
+    margin-inline-start:auto; padding:4px 9px; border-radius:20px;
+    color:#e9bb48; background:#e9bb4812; border:1px solid #e9bb4825;
+    font-size:10px; font-weight:700; white-space:nowrap;
+  }
+  .forms-list {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;
+  }
+  .form-link {
+    display:flex; align-items:center; gap:9px; min-width:0;
+    padding:11px 10px; border:1px solid #ffffff10; border-radius:9px;
+    background:#222224; color:#f4f3ef; text-decoration:none;
+    font:700 11px 'Cairo',sans-serif; line-height:1.7;
+    transition:border-color .2s,background .2s,transform .2s;
+  }
+  .form-link:hover {
+    border-color:#e9bb4860; background:#29271f; transform:translateY(-1px);
+  }
+  .form-pdf-icon {
+    display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 34px; width:34px; height:38px; border-radius:6px;
+    color:#ffb6b6; background:#e34b4b18; border:1px solid #e34b4b35;
+    font:900 9px Arial,sans-serif; direction:ltr;
+  }
+  .form-link-name { min-width:0; overflow-wrap:anywhere; }
+  .form-link-action {
+    flex:0 0 auto; margin-inline-start:auto; color:#e9bb48;
+    font-size:15px; line-height:1;
+  }
+  @media(max-width:900px) {
+    .quick-dropdowns { grid-template-columns:minmax(0,1fr); gap:12px; }
+  }
+  @media(max-width:520px) {
+    .quick-dropdowns { margin-top:22px; gap:10px; }
+    .forms-list { grid-template-columns:minmax(0,1fr); gap:7px; }
+    .form-link { padding:10px; font-size:11px; }
+    .forms-count { font-size:9px; padding:3px 7px; }
+  }
   .mss-table-hint { font-size:11px; color:var(--muted); margin:0 0 18px; line-height:2; }
   .filters { max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 22px; padding:0; }
   .filter-btn { background:#222224; border-color:#ffffff10; border-radius:9px; min-height:46px; padding:8px 12px; font-size:12px; gap:8px; }
@@ -616,6 +662,7 @@
 </div>
 </header>
 
+<div class="quick-dropdowns">
 <details class="schedule-dropdown" id="schedule">
   <summary><span>عرض جدول المناوبات والتفاصيل</span></summary>
   <div class="schedule-dropdown-content">
@@ -632,6 +679,31 @@
 <div id="emptyMsg">لا توجد نتائج</div>
   </div>
 </details>
+
+<details class="schedule-dropdown forms-dropdown" id="forms">
+  <summary>
+    <span>الاستمارات والنماذج</span>
+    <span class="forms-count">12 ملف PDF</span>
+  </summary>
+  <div class="schedule-dropdown-content">
+    <p class="mss-table-hint">اختر الاستمارة المطلوبة لفتح ملف PDF وتنزيله.</p>
+    <div class="forms-list">
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1z4j5hjgNZNEt6_ne8PKu35Mk22MguL0J" target="_blank" rel="noopener noreferrer" aria-label="تنزيل تعهد استلام PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">تعهد استلام</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1LFw6wlb9FTzw-kE8EGqydnjzylnCgbAy" target="_blank" rel="noopener noreferrer" aria-label="تنزيل طلب تغيير موقع PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">طلب تغيير موقع</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1I2k9m8JeBQkrL_sGJFiKdrYGe5mI9pT_" target="_blank" rel="noopener noreferrer" aria-label="تنزيل عقد ريتيل PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">عقد ريتيل</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1BuZPwGEA44T1mfvN4VKKaEDzaJKuyFjR" target="_blank" rel="noopener noreferrer" aria-label="تنزيل استمارة سحب PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">استمارة سحب</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1Q-y0I8wS4N6tb3k_C9E_0YyG0IEUd7QO" target="_blank" rel="noopener noreferrer" aria-label="تنزيل استمارة زيارة PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">استمارة زيارة</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1DDJ0cmDJlRbXEeFHzNkB7lcwSXy7k87M" target="_blank" rel="noopener noreferrer" aria-label="تنزيل غلق نشاط تجاري PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">غلق نشاط تجاري</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1naKvSJgx0NOeEygoo__oSY2IMJPgXGgq" target="_blank" rel="noopener noreferrer" aria-label="تنزيل تغيير ملكية PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">تغيير ملكية</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1FAD8jibmtdNlPrBw-1Jis0-kKQl3GAdv" target="_blank" rel="noopener noreferrer" aria-label="تنزيل تعهد صيرفات PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">تعهد صيرفات</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1bwsStkZqB5SSPYCyhmA4zll6TYCItzQx" target="_blank" rel="noopener noreferrer" aria-label="تنزيل عقد منصة ممولة PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">عقد منصة ممولة</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1kzILoyWCZMlI_cFRQGEsIuAAvSKjyB91" target="_blank" rel="noopener noreferrer" aria-label="تنزيل تغيير اسم منفذ PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">تغيير اسم منفذ</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1XMUWknpuWzIr-CIklm1mS7QzDBl9_wTQ" target="_blank" rel="noopener noreferrer" aria-label="تنزيل استمارة KYC منصة PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">استمارة KYC منصة</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+      <a class="form-link" href="https://drive.google.com/uc?export=download&amp;id=1Cdv8srvOdun7WeOWkWVxKSOxzAE-nD-B" target="_blank" rel="noopener noreferrer" aria-label="تنزيل استمارة KYC منافذ وتجار PDF"><span class="form-pdf-icon">PDF</span><span class="form-link-name">استمارة KYC منافذ وتجار</span><span class="form-link-action" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</details>
+</div>
 
 </main>
 <script>
