@@ -504,6 +504,38 @@
     .form-link { padding:10px; font-size:11px; }
     .forms-count { font-size:9px; padding:3px 7px; }
   }
+
+  /* دليل أنواع التذاكر */
+  .ticket-guide-dropdown { width:100%; margin:14px 0 0; border:1px solid #ffffff10; border-radius:16px; background:#18181a; }
+  .ticket-guide-dropdown > summary { padding:20px 24px; color:#f4f3ef; font-size:15px; }
+  .ticket-guide-dropdown > summary::after { color:var(--accent); }
+  .ticket-guide-head { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .ticket-guide-mark { display:flex; align-items:center; justify-content:center; width:42px; height:42px; flex:0 0 42px; border:1px solid #e9bb4840; border-radius:12px; color:#e9bb48; background:#e9bb4812; }
+  .ticket-guide-mark svg { width:21px; height:21px; }
+  .ticket-guide-title { margin:0; color:#f4f3ef; font-size:14px; font-weight:800; }
+  .ticket-guide-subtitle { margin:3px 0 0; color:#aaa69a; font-size:10px; line-height:1.8; }
+  .ticket-guide-search { display:block; width:100%; min-height:44px; box-sizing:border-box; margin:0 0 14px; padding:10px 14px; border:1px solid #ffffff18; border-radius:9px; outline:none; background:#1d1d1f; color:#f4f3ef; font:600 12px 'Cairo',sans-serif; text-align:right; }
+  .ticket-guide-search:focus { border-color:#e9bb4880; box-shadow:0 0 0 3px #e9bb4812; }
+  .ticket-guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .ticket-guide-item { min-width:0; overflow:hidden; border:1px solid #ffffff12; border-radius:11px; background:linear-gradient(145deg,#222224,#1c1c1e); }
+  .ticket-guide-item[hidden] { display:none!important; }
+  .ticket-guide-item > summary { display:flex; align-items:center; gap:10px; padding:13px 14px; cursor:pointer; list-style:none; color:#f4f3ef; font-size:11px; font-weight:800; }
+  .ticket-guide-item > summary::-webkit-details-marker { display:none; }
+  .ticket-guide-item > summary::after { content:'+'; margin-inline-start:auto; color:#e9bb48; font:700 18px Arial,sans-serif; }
+  .ticket-guide-item[open] > summary::after { content:'−'; }
+  .ticket-guide-number { display:flex; align-items:center; justify-content:center; width:27px; height:27px; flex:0 0 27px; border-radius:8px; color:#e9bb48; background:#e9bb4812; font:800 10px Arial,sans-serif; }
+  .ticket-guide-name { direction:ltr; text-align:left; }
+  .ticket-guide-body { padding:0 14px 14px; border-top:1px solid #ffffff0b; color:#c9c5ba; font-size:11px; line-height:2; }
+  .ticket-guide-body p { margin:10px 0 0; }
+  .ticket-guide-body strong { color:#f0d27d; font-weight:800; }
+  .ticket-guide-tag { display:inline-flex; margin-top:9px; padding:3px 8px; border:1px solid #e9bb4830; border-radius:20px; color:#e9c96d; background:#e9bb480d; font-size:9px; font-weight:700; }
+  .ticket-guide-services { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .ticket-guide-services span { padding:3px 8px; border:1px solid #ffffff12; border-radius:6px; color:#e5dfce; background:#ffffff06; font-size:10px; }
+  .ticket-guide-note { margin:14px 0 0; padding:10px 12px; border:1px solid #e9bb4825; border-radius:9px; color:#bdb7a6; background:#e9bb4808; font-size:10px; line-height:1.9; }
+  .ticket-guide-empty { display:none; padding:14px; text-align:center; color:#aaa69a; border:1px dashed #ffffff20; border-radius:9px; font-size:11px; }
+  .ticket-guide-empty.visible { display:block; }
+  @media(max-width:520px) { .ticket-guide-dropdown > summary { padding:17px 16px; } .ticket-guide-grid { grid-template-columns:minmax(0,1fr); gap:7px; } .ticket-guide-item > summary { padding:12px; } }
+
   .mss-table-hint { font-size:11px; color:var(--muted); margin:0 0 18px; line-height:2; }
   .filters { max-width:none; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 22px; padding:0; }
   .filter-btn { background:#222224; border-color:#ffffff10; border-radius:9px; min-height:46px; padding:8px 12px; font-size:12px; gap:8px; }
@@ -740,6 +772,39 @@
 </details>
 </div>
 
+
+<details class="schedule-dropdown ticket-guide-dropdown" id="ticketGuide">
+  <summary><span>دليل أنواع التذاكر</span></summary>
+  <div class="schedule-dropdown-content">
+    <div class="ticket-guide-head">
+      <span class="ticket-guide-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"></path><path d="M4 5.5v15.2A2.3 2.3 0 0 1 6.3 19H20"></path><path d="M8 7h8M8 11h8"></path></svg></span>
+      <div><h3 class="ticket-guide-title">مرجع سريع لاختيار نوع التذكرة</h3><p class="ticket-guide-subtitle">اختر النوع لمعرفة الغرض منه والمتطلبات المعروفة قبل إنشاء التذكرة أو إغلاقها.</p></div>
+    </div>
+    <input class="ticket-guide-search" id="ticketGuideSearch" type="search" placeholder="ابحث عن نوع التذكرة..." autocomplete="off" aria-label="البحث في دليل أنواع التذاكر">
+    <div class="ticket-guide-grid" id="ticketGuideGrid">
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">01</span><span class="ticket-guide-name">Change Business Name</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلب تغيير اسم النشاط التجاري المسجل.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات تغيير الاسم المعتمدة لدى الفريق.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">02</span><span class="ticket-guide-name">Change Business Status</span></summary><div class="ticket-guide-body"><p>يُستخدم لتحديث حالة النشاط التجاري.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراء تحديث الحالة المعتمد.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">03</span><span class="ticket-guide-name">Change Business Owner</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلب تغيير مالك النشاط التجاري.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات تغيير الملكية المعتمدة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">04</span><span class="ticket-guide-name">Change Business Address</span></summary><div class="ticket-guide-body"><p>يُستخدم لتحديث عنوان النشاط التجاري المسجل.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراء تحديث العنوان المعتمد.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">05</span><span class="ticket-guide-name">New POS</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلب تجهيز أو إضافة جهاز POS جديد للنشاط التجاري.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات تجهيز الأجهزة المعتمدة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">06</span><span class="ticket-guide-name">Change Business Bank Type</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلب تغيير نوع الحساب أو التصنيف المصرفي المرتبط بالنشاط التجاري.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق الإجراء المصرفي المعتمد.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">07</span><span class="ticket-guide-name">POS Replacement</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلب استبدال جهاز POS.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات استبدال الأجهزة المعتمدة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">08</span><span class="ticket-guide-name">POS Return Back</span></summary><div class="ticket-guide-body"><p>يُستخدم لإرجاع جهاز POS واستكمال إجراءات استلامه.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات إرجاع الأجهزة المعتمدة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">09</span><span class="ticket-guide-name">Jabi Account</span></summary><div class="ticket-guide-body"><p>يُستخدم للطلبات المتعلقة بحساب جابي.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق الإجراء المعتمد لهذا النوع.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">10</span><span class="ticket-guide-name">Payroll</span></summary><div class="ticket-guide-body"><p>يُستخدم للطلبات المتعلقة بخدمات الرواتب.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق الإجراء المعتمد لهذا النوع.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">11</span><span class="ticket-guide-name">Aqsati Service</span></summary><div class="ticket-guide-body"><p>يُستخدم للطلبات المتعلقة بخدمة أقساطي.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق الإجراء المعتمد للخدمة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">12</span><span class="ticket-guide-name">New Business (QR, Soft POS, Gini)</span></summary><div class="ticket-guide-body"><p>يُستخدم لفتح نشاط تجاري جديد للخدمات التي لا تتطلب تجهيز جهاز POS فعلي ضمن هذا النوع.</p><p><strong>عند الإغلاق:</strong> يحدد الموظف الخدمات التي تم توفيرها للتاجر من القائمة التالية:</p><div class="ticket-guide-services"><span>جني جاكشير</span><span>إيتكس</span><span>عافية</span><span>أقساطي</span><span>سوفت بوز</span><span>بوابة دفع</span><span>جني مني آب</span></div><span class="ticket-guide-tag">يتطلب تحديد الخدمات المقدمة</span></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">13</span><span class="ticket-guide-name">Material and Fault</span></summary><div class="ticket-guide-body"><p>يُستخدم لطلبات المواد ومتابعة الأعطال.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق الإجراء المعتمد للطلب أو العطل.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">14</span><span class="ticket-guide-name">Settlement</span></summary><div class="ticket-guide-body"><p>يُستخدم للطلبات والاستفسارات المتعلقة بالتسويات المالية.</p><p><strong>متطلبات الإغلاق:</strong> تُستكمل وفق إجراءات التسوية المعتمدة.</p></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">15</span><span class="ticket-guide-name">Renewal License</span></summary><div class="ticket-guide-body"><p>يُستخدم لمتابعة تجديد إجازة أو رخصة النشاط التجاري.</p><p><strong>يتطلب:</strong> تحديد النشاط التجاري المرتبط بالتذكرة.</p><p><strong>عند الإغلاق:</strong> إضافة ملاحظة توضح ما تم إنجازه.</p><span class="ticket-guide-tag">يتطلب تحديد نشاط تجاري</span></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">16</span><span class="ticket-guide-name">Logistics</span></summary><div class="ticket-guide-body"><p>يُستخدم للطلبات والمهام المتعلقة بالخدمات اللوجستية.</p><p><strong>لا يتطلب:</strong> تحديد نشاط تجاري.</p><p><strong>عند الإغلاق:</strong> إضافة ملاحظة توضح ما تم إنجازه.</p><span class="ticket-guide-tag">لا يتطلب تحديد نشاط تجاري</span></div></details>
+      <details class="ticket-guide-item"><summary><span class="ticket-guide-number">17</span><span class="ticket-guide-name">New Business with POS</span></summary><div class="ticket-guide-body"><p>يُستخدم لفتح نشاط تجاري جديد مع تجهيز جهاز POS.</p><p><strong>يتطلب عند الإغلاق:</strong> إدخال Merchant ID، ثم اختيار الجهاز المرتبط به ومطابقة Serial Number مع مخزون الموظف. إذا لم يكن الجهاز ضمن مخزونه، يجب منع إغلاق التذكرة.</p><p><strong>الخدمات المقدمة:</strong> يحدد الموظف الخدمات التي وفرها للتاجر:</p><div class="ticket-guide-services"><span>جني جاكشير</span><span>إيتكس</span><span>عافية</span><span>أقساطي</span><span>سوفت بوز</span><span>بوابة دفع</span><span>جني مني آب</span></div><span class="ticket-guide-tag">يتطلب Merchant ID والتحقق من مخزون الموظف</span></div></details>
+    </div>
+    <div class="ticket-guide-empty" id="ticketGuideEmpty">لا توجد نتيجة مطابقة للبحث.</div>
+    <p class="ticket-guide-note">ملاحظة: هذا الدليل مرجع إرشادي لاختيار نوع التذكرة. الأنواع التي لم تُحدد لها متطلبات تفصيلية بعد، تُتبع فيها إجراءات العمل المعتمدة لدى الفريق.</p>
+  </div>
+</details>
+
 </main>
 <script>
 /* البحث الفوري داخل قائمة الاستمارات */
@@ -755,6 +820,26 @@
     links.forEach(link => {
       const match = link.textContent.toLocaleLowerCase().includes(query);
       link.hidden = !match;
+      if (match) visible++;
+    });
+    empty.classList.toggle('visible', visible === 0);
+  });
+})();
+
+
+/* البحث داخل دليل أنواع التذاكر */
+(function initTicketGuideSearch(){
+  const input = document.getElementById('ticketGuideSearch');
+  const grid = document.getElementById('ticketGuideGrid');
+  const empty = document.getElementById('ticketGuideEmpty');
+  if (!input || !grid || !empty) return;
+  const items = Array.from(grid.querySelectorAll('.ticket-guide-item'));
+  input.addEventListener('input', function(){
+    const query = this.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    items.forEach(item => {
+      const match = item.textContent.toLocaleLowerCase().includes(query);
+      item.hidden = !match;
       if (match) visible++;
     });
     empty.classList.toggle('visible', visible === 0);
